@@ -2,7 +2,7 @@
 """The Cat's Excuse (max 280 chars)."""
 import argparse, os
 from pathlib import Path
-TEXT = 'I did not knock it off. I conducted a gravity inspection, it failed, and frankly keeping breakable things at paw height in my house was your first mistake.'
+TEXT = 'I did not knock it off. I conducted a gravity inspection; the mug failed. Frankly, leaving breakable things at paw height in my house was your first mistake. The floor sends its regards.'
 def main():
     p = argparse.ArgumentParser(description="Write the entry text.")
     p.add_argument("--output", default="/output/entry.txt")
