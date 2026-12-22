@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""The Cat's Excuse (max 280 chars)."""
-import argparse, os
-from pathlib import Path
-TEXT = 'I did not knock it off. I conducted a gravity inspection; the mug failed. Frankly, leaving breakable things at paw height in my house was your first mistake. The floor sends its regards.'
+import argparse
+import os
+
+TEXT = "Your cat did not knock it off. He ran a gravity inspection, confirmed the mug was unfit for the counter, knocked a pen down as a control sample, and filed the report on the floor. He regrets nothing and requests treats."
+
+
 def main():
-    p = argparse.ArgumentParser(description="Write the entry text.")
-    p.add_argument("--output", default="/output/entry.txt")
-    args = p.parse_args()
-    assert TEXT and TEXT == TEXT.strip() and "  " not in TEXT
-    assert TEXT.isascii() and len(TEXT) <= 280, len(TEXT)
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(TEXT + "\n", encoding="utf-8")
-    os.chmod(out, 0o644)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default="/output/entry.txt")
+    args = parser.parse_args()
+    assert TEXT.isascii(), "text must be ASCII"
+    assert "  " not in TEXT, "no double spaces"
+    assert "\n" not in TEXT, "one line only"
+    assert len(TEXT) <= 280, len(TEXT)
+    parent = os.path.dirname(os.path.abspath(args.output))
+    os.makedirs(parent, exist_ok=True)
+    with open(args.output, "w", encoding="ascii", newline="\n") as f:
+        f.write(TEXT + "\n")
     print(TEXT)
+    print(len(TEXT))
+
+
 if __name__ == "__main__":
     main()
